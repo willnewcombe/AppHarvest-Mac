@@ -1,0 +1,344 @@
+{
+  "apps": [
+    [
+      "/v1/apps/{id}/appInfos",
+      {
+        "limit": 200
+      }
+    ],
+    [
+      "/v1/apps/{id}/appStoreVersions",
+      {
+        "limit": 200
+      }
+    ],
+    [
+      "/v1/apps/{id}/customerReviews",
+      {
+        "limit": 200,
+        "include": "response"
+      }
+    ],
+    [
+      "/v1/apps/{id}/searchKeywords",
+      {
+        "limit": 200
+      }
+    ],
+    [
+      "/v1/apps/{id}/appPriceSchedule",
+      {}
+    ],
+    [
+      "/v1/apps/{id}/appAvailabilityV2",
+      {}
+    ],
+    [
+      "/v1/apps/{id}/appCustomProductPages",
+      {
+        "limit": 200
+      }
+    ],
+    [
+      "/v1/apps/{id}/appStoreVersionExperimentsV2",
+      {
+        "limit": 200
+      }
+    ],
+    [
+      "/v1/apps/{id}/appEvents",
+      {
+        "limit": 200
+      }
+    ],
+    [
+      "/v1/apps/{id}/subscriptionGroups",
+      {
+        "limit": 200
+      }
+    ],
+    [
+      "/v1/apps/{id}/inAppPurchasesV2",
+      {
+        "limit": 200
+      }
+    ],
+    [
+      "/v1/apps/{id}/promotedPurchases",
+      {
+        "limit": 200
+      }
+    ],
+    [
+      "/v1/apps/{id}/appTags",
+      {
+        "limit": 200
+      }
+    ],
+    [
+      "/v1/apps/{id}/builds",
+      {
+        "limit": 200
+      }
+    ],
+    [
+      "/v1/apps/{id}/betaAppLocalizations",
+      {
+        "limit": 200
+      }
+    ],
+    [
+      "/v1/apps/{id}/betaFeedbackCrashSubmissions",
+      {
+        "limit": 200
+      }
+    ],
+    [
+      "/v1/apps/{id}/betaFeedbackScreenshotSubmissions",
+      {
+        "limit": 200
+      }
+    ],
+    [
+      "/v1/apps/{id}/performanceOverviews",
+      {}
+    ],
+    [
+      "/v1/apps/{id}/perfPowerMetrics",
+      {}
+    ]
+  ],
+  "appInfos": [
+    [
+      "/v1/appInfos/{id}/appInfoLocalizations",
+      {
+        "limit": 200
+      }
+    ],
+    [
+      "/v1/appInfos/{id}/primaryCategory",
+      {}
+    ],
+    [
+      "/v1/appInfos/{id}/secondaryCategory",
+      {}
+    ]
+  ],
+  "appStoreVersions": [
+    [
+      "/v1/appStoreVersions/{id}/appStoreVersionLocalizations",
+      {
+        "limit": 200
+      }
+    ]
+  ],
+  "appPriceSchedules": [
+    [
+      "/v1/appPriceSchedules/{id}/automaticPrices",
+      {
+        "limit": 200,
+        "include": "appPricePoint,territory"
+      }
+    ],
+    [
+      "/v1/appPriceSchedules/{id}/manualPrices",
+      {
+        "limit": 200,
+        "include": "appPricePoint,territory"
+      }
+    ],
+    [
+      "/v1/appPriceSchedules/{id}/baseTerritory",
+      {}
+    ]
+  ],
+  "inAppPurchasePriceSchedules": [
+    [
+      "/v1/inAppPurchasePriceSchedules/{id}/automaticPrices",
+      {
+        "limit": 200,
+        "include": "inAppPurchasePricePoint,territory"
+      }
+    ],
+    [
+      "/v1/inAppPurchasePriceSchedules/{id}/manualPrices",
+      {
+        "limit": 200,
+        "include": "inAppPurchasePricePoint,territory"
+      }
+    ],
+    [
+      "/v1/inAppPurchasePriceSchedules/{id}/baseTerritory",
+      {}
+    ]
+  ],
+  "appAvailabilities": [
+    [
+      "/v2/appAvailabilities/{id}/territoryAvailabilities",
+      {
+        "limit": 200,
+        "include": "territory"
+      }
+    ]
+  ],
+  "appCustomProductPages": [
+    [
+      "/v1/appCustomProductPages/{id}/appCustomProductPageVersions",
+      {
+        "limit": 200
+      }
+    ]
+  ],
+  "appCustomProductPageVersions": [
+    [
+      "/v1/appCustomProductPageVersions/{id}/appCustomProductPageLocalizations",
+      {
+        "limit": 200
+      }
+    ]
+  ],
+  "appStoreVersionExperiments": [
+    [
+      "/v2/appStoreVersionExperiments/{id}/appStoreVersionExperimentTreatments",
+      {
+        "limit": 200
+      }
+    ]
+  ],
+  "appEvents": [
+    [
+      "/v1/appEvents/{id}/localizations",
+      {
+        "limit": 200
+      }
+    ]
+  ],
+  "subscriptionGroups": [
+    [
+      "/v1/subscriptionGroups/{id}/subscriptions",
+      {
+        "limit": 200
+      }
+    ],
+    [
+      "/v1/subscriptionGroups/{id}/subscriptionGroupLocalizations",
+      {
+        "limit": 200
+      }
+    ]
+  ],
+  "subscriptions": [
+    [
+      "/v1/subscriptions/{id}/subscriptionLocalizations",
+      {
+        "limit": 200
+      }
+    ],
+    [
+      "/v1/subscriptions/{id}/prices",
+      {
+        "limit": 200,
+        "include": "territory,subscriptionPricePoint"
+      }
+    ],
+    [
+      "/v1/subscriptions/{id}/introductoryOffers",
+      {
+        "limit": 200,
+        "include": "territory,subscriptionPricePoint"
+      }
+    ],
+    [
+      "/v1/subscriptions/{id}/promotionalOffers",
+      {
+        "limit": 200
+      }
+    ],
+    [
+      "/v1/subscriptions/{id}/offerCodes",
+      {
+        "limit": 200
+      }
+    ],
+    [
+      "/v1/subscriptions/{id}/winBackOffers",
+      {
+        "limit": 200
+      }
+    ]
+  ],
+  "inAppPurchases": [
+    [
+      "/v2/inAppPurchases/{id}/inAppPurchaseLocalizations",
+      {
+        "limit": 200
+      }
+    ],
+    [
+      "/v2/inAppPurchases/{id}/iapPriceSchedule",
+      {}
+    ],
+    [
+      "/v2/inAppPurchases/{id}/offerCodes",
+      {
+        "limit": 200
+      }
+    ]
+  ],
+  "builds": [
+    [
+      "/v1/builds/{id}/diagnosticSignatures",
+      {
+        "limit": 200
+      }
+    ],
+    [
+      "/v1/builds/{id}/perfPowerMetrics",
+      {}
+    ],
+    [
+      "/v1/builds/{id}/betaBuildLocalizations",
+      {
+        "limit": 200
+      }
+    ]
+  ],
+  "diagnosticSignatures": [
+    [
+      "/v1/diagnosticSignatures/{id}/logs",
+      {
+        "limit": 200
+      }
+    ]
+  ],
+  "appStoreVersionLocalizations": [
+    [
+      "/v1/appStoreVersionLocalizations/{id}/appScreenshotSets",
+      {
+        "limit": 200
+      }
+    ],
+    [
+      "/v1/appStoreVersionLocalizations/{id}/appPreviewSets",
+      {
+        "limit": 200
+      }
+    ]
+  ],
+  "appScreenshotSets": [
+    [
+      "/v1/appScreenshotSets/{id}/appScreenshots",
+      {
+        "limit": 200
+      }
+    ]
+  ],
+  "appPreviewSets": [
+    [
+      "/v1/appPreviewSets/{id}/appPreviews",
+      {
+        "limit": 200
+      }
+    ]
+  ]
+}

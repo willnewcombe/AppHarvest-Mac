@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src 'self' file: data:; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-src 'none'"
+    />
+    <title>AppHarvest</title>
+    <link rel="stylesheet" href="ui.css" />
+    <link rel="stylesheet" href="sync.css" />
+    <link rel="stylesheet" href="acquisition.css" />
+    <link rel="stylesheet" href="countries.css" />
+    <link rel="stylesheet" href="subscriptions.css" />
+  </head>
+  <body>
+    <aside>
+      <div class="brand"><img src="mark.svg" width="36" height="36" alt="" />AppHarvest</div>
+      <nav id="nav"></nav>
+      <div class="space"></div>
+      <div id="local"></div>
+      <div id="bottom"></div>
+    </aside>
+    <section id="workspace">
+      <header>
+        <div>
+          <h1 id="title">Overview</h1>
+          <div id="subtitle">Your App Store portfolio</div>
+        </div>
+        <div class="space"></div>
+        <div id="controls"></div>
+      </header>
+      <div id="banner"></div>
+      <div id="filters"></div>
+      <main id="body">
+        <div class="intro"><i class="spin"></i> Opening your local archive…</div>
+      </main>
+    </section>
+    <div id="pop" hidden></div>
+    <div id="toast" role="status" hidden></div>
+    <script src="acquisition.js"></script>
+    <script src="countries.js"></script>
+    <script src="subscriptions.js"></script>
+    <script src="insights.js"></script>
+    <script src="sync.js"></script>
+    <script src="ui.js"></script>
+  </body>
+</html>

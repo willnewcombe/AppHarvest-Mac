@@ -1,0 +1,37 @@
+# Keep developer account data out of version control
+*.p8
+*.pem
+*.key
+*.mobileprovision
+*.duckdb*
+*.sqlite*
+*.db
+*.log
+*.csv
+*.tsv
+*.gz
+*.zip
+*.bundle
+.env*
+account.json
+AppHarvest Data/
+Raw/
+Share/
+*.xcuserstate
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+.ruff_cache/
+AppHarvest.app/Contents/MacOS/
+AppHarvest.app/Contents/_CodeSignature/
+*.p12
+*.pfx
+*.cer
+*.der
+*.keychain-db
+SyncProgress.json
+LastSync.json
+allow-mcp-mac
+*.dmg
+*.pkg

@@ -1,0 +1,126 @@
+.geoTop {
+  display: grid;
+  grid-template-columns: 1.16fr 1fr;
+  gap: 15px;
+}
+.geoSlices {
+  display: flex;
+  height: 15px;
+  gap: 2px;
+  margin: 19px 0 18px;
+  border-radius: 5px;
+  overflow: hidden;
+}
+.geoKey {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 22px;
+  font-size: 12px;
+}
+.geoKey .row {
+  gap: 7px;
+  min-width: 0;
+}
+.geoKey span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.geoKey b {
+  margin-left: auto;
+}
+.geoAction {
+  background: linear-gradient(145deg, #f2fcf9, #fff);
+  border-color: #d5eae6;
+}
+.geoAction > .row {
+  color: var(--green);
+  font-size: 12px;
+}
+.geoAction h2 {
+  margin: 12px 0 6px;
+}
+.geoAction p {
+  font-size: 12.5px;
+}
+.geoAction p b {
+  color: var(--ink);
+  font-weight: 590;
+}
+.geoCode {
+  background: #eef3f5;
+  color: #506b71;
+  border-radius: 7px;
+  font-weight: 610;
+  font-size: 11px;
+  display: grid;
+  place-items: center;
+  min-width: 31px;
+  height: 27px;
+}
+.geoPage table th:first-child {
+  width: 32%;
+}
+.geoPage td:first-child {
+  overflow-wrap: anywhere;
+}
+.geoPage td small {
+  max-width: 190px;
+}
+.geoPage tbody tr:hover {
+  background: #f8fbfa;
+}
+.geoShare {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 7px;
+}
+.geoShare > div {
+  height: 6px;
+  background: #e2efed;
+  width: 70px;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.geoShare i {
+  height: 100%;
+  display: block;
+  background: #079883;
+  border-radius: 6px;
+}
+.geoShare span {
+  min-width: 43px;
+  text-align: right;
+  color: #4c6669;
+  font-size: 12px;
+}
+.geoChange {
+  font-weight: 590;
+  color: var(--mut);
+}
+.geoChange.up {
+  color: #007967;
+}
+.geoChange.down {
+  color: #b45044;
+}
+@media (max-width: 1090px) {
+  .geoKey {
+    gap: 10px 12px;
+  }
+  .geoPage th,
+  .geoPage td {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+  .geoShare > div {
+    width: 45px;
+  }
+  .geoTop {
+    gap: 10px;
+  }
+  .geoPage .geoCode {
+    display: none;
+  }
+}

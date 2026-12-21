@@ -1,0 +1,121 @@
+.sub-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 14px;
+}
+.sub-grid .box {
+  display: flex;
+  flex-direction: column;
+}
+.sub-list {
+  display: grid;
+  gap: 14px;
+  margin: 19px 0;
+}
+.sub-flow {
+  display: grid;
+  grid-template-columns: minmax(118px, 1fr) minmax(34px, 1fr) minmax(30px, auto);
+  gap: 10px;
+  align-items: center;
+  font-size: 12.5px;
+}
+.sub-flow strong {
+  text-align: right;
+}
+.sub-track {
+  height: 8px;
+  border-radius: 6px;
+  background: #f0f4f4;
+  overflow: hidden;
+}
+.sub-track span {
+  display: block;
+  border-radius: 6px;
+  height: 100%;
+  background: #1c9e8c;
+}
+.sub-track .sub-exit {
+  background: #db8c67;
+}
+.sub-track .sub-retain {
+  background: #7896cd;
+}
+.sub-ring {
+  display: grid;
+  place-items: center;
+  height: 110px;
+  width: 110px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #e4edee;
+}
+.sub-ring > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  height: 88px;
+  width: 88px;
+  border-radius: 50%;
+}
+.sub-ring b {
+  font-size: 21px;
+  letter-spacing: -0.5px;
+}
+.sub-split {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: 18px;
+  margin: 23px 0;
+}
+.sub-key {
+  flex: 1;
+  display: grid;
+  gap: 12px;
+}
+.sub-key .row {
+  font-size: 12px;
+  gap: 6px;
+}
+.sub-plans td {
+  font-size: 12px;
+}
+.sub-plans td:first-child {
+  overflow-wrap: anywhere;
+  max-width: 220px;
+}
+.sub-plans td small {
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.sub-grid .minor {
+  margin-top: auto;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.sub-plans {
+  overflow-x: auto;
+}
+@media (max-width: 1050px) {
+  .sub-grid {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  }
+  .sub-grid .pad {
+    padding: 15px;
+  }
+  .sub-split {
+    gap: 12px;
+  }
+  .sub-plans td,
+  .sub-plans th {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+  .sub-plans td:first-child,
+  .sub-plans th:first-child {
+    padding-left: 16px;
+  }
+}

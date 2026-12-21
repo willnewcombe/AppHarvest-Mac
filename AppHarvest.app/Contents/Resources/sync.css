@@ -1,0 +1,450 @@
+/* Shared sync status and the detailed Sync centre. */
+#local .syncSide {
+  display: block;
+  text-align: left;
+  padding: 0;
+  margin: 0;
+  height: auto;
+  font-size: 12px;
+  color: inherit;
+  font-weight: 500;
+}
+#local .syncSide:hover {
+  color: white;
+  background: none;
+}
+#local .syncSide .row {
+  gap: 8px;
+}
+aside .badge.liveBadge {
+  color: #92f6d9;
+  background: #65cbb421;
+}
+aside .badge.pendingBadge {
+  color: #c6dcff;
+  background: #6c99f534;
+}
+.dot.blue {
+  background: #88bffc;
+}
+.chip.wait {
+  color: #325eaa;
+  background: #eaf1ff;
+}
+.dot.pulse {
+  background: #16b997;
+  box-shadow: 0 0 0 4px #11ae9321;
+}
+.syncStrip {
+  border: 1px solid var(--line);
+  padding: 13px 17px;
+  border-radius: 13px;
+  background: #fff;
+}
+.syncIdle .row {
+  gap: 20px;
+}
+.syncIdle .row .tile {
+  margin-right: -9px;
+}
+.syncIdle small {
+  display: block;
+  margin-top: 2px;
+}
+.syncIdle .space {
+  min-width: 170px;
+}
+.syncIdle p {
+  margin-top: 7px;
+}
+.syncIdle [data-act='sync:waiting'] {
+  color: #365eaa;
+}
+.syncIdle [data-act='sync:issues'],
+.retry {
+  color: var(--amber);
+}
+.syncIdle.warnStrip {
+  border-color: #efdbb9;
+  background: #fffbf4;
+}
+.liveStrip {
+  background: #ecfaf6;
+  border-color: #c8e8df;
+}
+.liveStrip .row {
+  gap: 13px;
+}
+.liveStrip strong {
+  color: #0e4e44;
+  font-size: 14px;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.syncMeta {
+  font-size: 12px;
+  color: #40746c;
+  white-space: nowrap;
+}
+.syncStripDetail {
+  margin-top: 4px;
+  font-size: 12px;
+  color: #4e716e;
+  overflow-wrap: anywhere;
+}
+.liveStrip .link {
+  white-space: nowrap;
+}
+.syncHero {
+  padding: 21px 22px 17px;
+}
+.syncHero.running {
+  background: linear-gradient(112deg, #f2fcf9, #fff 70%);
+  border-color: #cbe7df;
+}
+.syncTop,
+.requestsHead,
+.syncFacts,
+.route {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.syncTop .space {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.syncTop .runLabel {
+  color: var(--green);
+  font-weight: 650;
+  font-size: 12px;
+  letter-spacing: 0.1px;
+}
+.syncTop .row small {
+  border-left: 1px solid var(--line);
+  padding-left: 10px;
+}
+.syncTop h2 {
+  font-size: 22px;
+  letter-spacing: -0.6px;
+  margin: 6px 0 4px;
+}
+.syncTop .spin {
+  margin: 0 2px -1px 0;
+}
+.syncTop p,
+.requestsHead p,
+.flagGroup p,
+.requestDetails p {
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+.syncFacts {
+  gap: 0;
+  flex: none;
+  text-align: right;
+}
+.syncFacts > div {
+  padding: 0 21px;
+  border-left: 1px solid var(--line);
+  min-width: 108px;
+}
+.syncFacts > div:last-child {
+  padding-right: 0;
+}
+.syncFacts b {
+  font-size: 22px;
+  letter-spacing: -0.65px;
+  display: block;
+  line-height: 1.45;
+}
+.phaseDetail {
+  margin: 14px 0 8px 0;
+  font-size: 12px;
+}
+.phaseDetail .bar {
+  margin-top: 6px;
+  height: 7px;
+}
+.route {
+  gap: 6px;
+  margin-top: 19px;
+  align-items: stretch;
+}
+.route button {
+  font-size: 12px;
+  flex: 1;
+  display: block;
+  min-width: 0;
+  color: var(--mut);
+  text-align: left;
+}
+.route button span {
+  display: block;
+  height: 4px;
+  margin-bottom: 9px;
+  background: #e7eded;
+  border-radius: 5px;
+}
+.route button div {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.route button:hover div {
+  text-decoration: underline;
+}
+.route button.done {
+  color: #087762;
+}
+.route button.done span {
+  background: #21aa8b;
+}
+.route button.running {
+  color: #2b59a1;
+  font-weight: 650;
+}
+.route button.running .pulse {
+  background: #618ce1;
+  box-shadow: 0 0 0 3px #6e99f11c;
+  margin: 0 3px;
+}
+.route button.running span {
+  background: #739de9;
+}
+.route button:is(.failed, .incomplete, .stopped) {
+  color: #965815;
+}
+.route button:is(.failed, .incomplete, .stopped) span {
+  background: #eeb465;
+}
+.runTabs {
+  display: flex;
+  gap: 26px;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--line);
+}
+.runTabs button {
+  border-bottom: 2px solid transparent;
+  min-height: 51px;
+  color: var(--mut);
+  padding-top: 2px;
+  gap: 6px;
+}
+.runTabs button:hover,
+.runTabs button.chosen {
+  color: var(--green);
+  border-color: var(--green);
+}
+.runTabs button.chosen {
+  font-weight: 650;
+}
+.runTabs .chip {
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+.requestsHead {
+  padding: 19px 20px 14px;
+  justify-content: space-between;
+}
+.requestsHead p {
+  max-width: 590px;
+  margin-top: 5px;
+}
+.syncTools {
+  padding: 0 20px 15px;
+}
+.syncTools .switcher button {
+  white-space: nowrap;
+}
+.syncTools small {
+  font-size: 11.5px;
+}
+.requestTable .tile {
+  width: 29px;
+  height: 29px;
+  border-radius: 8px;
+  flex: none;
+}
+.requestTable .syncChecked {
+  color: var(--mut);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.requestTable td:first-child {
+  width: 34%;
+}
+.requestTable .appname {
+  max-width: 255px;
+}
+.syncAppRow {
+  cursor: pointer;
+}
+.syncAppRow:hover,
+.syncAppRow.opened {
+  background: #f3fbf9;
+}
+.syncAppRow .checkingNow {
+  color: var(--green);
+}
+.requestDetails {
+  background: #f7fbfa;
+}
+.requestDetails td {
+  padding: 14px 20px 15px;
+}
+.detailGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 25px;
+}
+.requestDetails p {
+  margin: 5px 0 3px;
+}
+.requestDetails td > .row {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.syncFoot {
+  font-size: 11.5px;
+  padding: 14px 20px;
+  border-top: 1px solid var(--line);
+}
+.phaseRow {
+  display: grid;
+  grid-template-columns: minmax(170px, 1.5fr) minmax(140px, 1.55fr) 1fr 110px;
+  gap: 14px;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  padding: 14px 20px;
+}
+.phaseRow.running {
+  background: #f0f9f7;
+}
+.phaseRow small {
+  display: block;
+  margin-top: 3px;
+}
+.phaseRow .bar {
+  margin-top: 5px;
+}
+.phaseRow .right {
+  font-size: 12px;
+}
+.phaseRow.waiting,
+.phaseRow.skipped {
+  color: var(--mut);
+}
+.flagGroup {
+  padding: 15px 20px;
+  border-top: 1px solid var(--line);
+}
+.flagGroup p {
+  margin: 6px 0;
+}
+.flagGroup small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.flagGroup .chip {
+  margin-left: 5px;
+}
+#runView .empty .link {
+  margin: 10px auto 0;
+}
+@media (max-width: 1080px) {
+  aside button[data-go='activity'] {
+    white-space: nowrap;
+    padding: 0 7px;
+    gap: 6px;
+    font-size: 13px;
+  }
+  aside button[data-go='activity'] .badge {
+    font-size: 10.5px;
+    padding: 2px 4px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .phaseDetail .row {
+    flex-wrap: wrap;
+  }
+  .liveStrip strong {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .syncStrip {
+    padding: 12px 14px;
+  }
+  .syncStrip .row {
+    gap: 10px;
+  }
+  .syncIdle .row .tile {
+    margin-right: 0;
+  }
+  .syncHero {
+    padding: 16px;
+  }
+  .syncFacts > div {
+    padding: 0 13px;
+    min-width: 84px;
+  }
+  .syncFacts b {
+    font-size: 19px;
+  }
+  .syncTop {
+    gap: 14px;
+  }
+  .syncTop h2 {
+    font-size: 19px;
+  }
+  .runTabs {
+    gap: 17px;
+    padding: 0 15px;
+  }
+  .requestsHead,
+  .syncTools {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+  .requestTable :is(td, th) {
+    padding-right: 6px;
+    padding-left: 6px;
+  }
+  .requestTable :is(td, th):first-child {
+    padding-left: 15px;
+  }
+  .requestTable :is(td, th):last-child {
+    padding-right: 15px;
+  }
+  .requestTable .appname {
+    max-width: 158px;
+  }
+  .requestTable .chip {
+    font-size: 11px;
+    padding: 4px 6px;
+  }
+  .requestTable .syncChecked {
+    font-size: 11.5px;
+  }
+  .route button {
+    font-size: 11px;
+  }
+  .route button div {
+    gap: 3px;
+  }
+  .phaseRow {
+    grid-template-columns: 1.35fr 1.3fr 0.7fr 89px;
+    gap: 9px;
+    padding: 12px 15px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spin {
+    animation: none;
+  }
+}

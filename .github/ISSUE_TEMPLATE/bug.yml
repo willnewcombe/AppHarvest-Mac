@@ -1,0 +1,26 @@
+name: Report a bug
+description: Tell us which screen or report needs a fix.
+body:
+  - type: markdown
+    attributes:
+      value: Please use fictional examples. Never post keys, account details, download links, logs or real sales data. See SECURITY.md for vulnerabilities.
+  - type: input
+    id: versions
+    attributes:
+      label: Which versions of AppHarvest and macOS are you using?
+      placeholder: AppHarvest 0.7.0, macOS 15, Apple silicon
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What did you do?
+      description: Include the screen, sync type and steps to reproduce the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What happened and what did you expect?
+    validations:
+      required: true

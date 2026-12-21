@@ -1,0 +1,15 @@
+name: Suggest an improvement
+description: What would make it easier to understand your apps?
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: What decision are you trying to make?
+      description: Use fictional examples. Please keep your own report data and credentials private.
+      placeholder: I want to see whether my new screenshots helped in one country.
+    validations:
+      required: true
+  - type: textarea
+    id: approach
+    attributes:
+      label: How do you check this today?

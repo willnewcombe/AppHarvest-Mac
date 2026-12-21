@@ -1,0 +1,158 @@
+AppHarvest 0.7 for Mac
+======================
+
+For automatic updates, follow the GitHub setup in docs/updates.md.
+Use the new copy in ~/Applications/AppHarvest.app and replace any old Dock
+shortcut. Keep this copy in your personal Applications folder. Settings
+shows the version and update controls. Every launch checks for higher builds
+on main unless you switch automatic updates off. Ready updates install when
+you quit, after any sync started in that window finishes. Restart & update
+is available when idle. An offline check never blocks the dashboard.
+Check now requests an update even if automatic checks are off.
+
+The installer compiles and signs the app locally. These personal builds
+are not notarised. Leave Gatekeeper enabled and only install trusted code.
+For standalone downloads, see Source/Signing.md for the Developer ID route.
+A standalone build does not request updates from GitHub.
+
+Existing users
+--------------
+The app reuses ~/AppHarvest Data, the Python environment in
+~/Library/Application Support/AppHarvest and the AppHarvest Keychain entry.
+An older sync can finish while you use the dashboard. Open Sync centre to
+check progress. Only the window that started the sync can stop it.
+The "Run log" tab is for jobs started from the current window.
+The new engine applies to future runs. After the original finishes, use the
+arrow beside Sync now and choose Quick sync to check missing sales periods,
+including skipped years. Use Check analytics 24 to 48
+hours after the initial analytics requests to check what Apple has prepared.
+
+Requires macOS 12 or later. Uses an existing AppHarvest Python environment
+where available. Fresh installations require Python 3.10 or later on PATH
+(3.12 or newer from python.org is recommended). First installation downloads
+Python packages. There is no local web server, scheduled task or telemetry.
+If startup fails, check ~/Library/Application Support/AppHarvest/Launch.log.
+
+Tracking progress
+-----------------
+Open Sync centre to see what is running and what is queued. Stages tracks
+completed checks in each batch, including cached and skipped dates. A retry
+shows a countdown. The remaining count applies to this stage only.
+
+Choose Analytics > Waiting and select an app to see when AppHarvest checked
+its ongoing reports and historical snapshots. Waiting means no file was
+available or a request was submitted. There may be no eligible data. Choose
+Check analytics to read existing requests for all visible apps and rebuild
+exports. This always runs read-only and skips sales and finance. Older
+checks may lack a request type until you run it. Needs review groups flags
+by suggested action. Recent separates unavailable and expired reports.
+
+What to try first
+-----------------
+Choose Priorities to compare earnings, download changes and product page
+traffic. Select an app and use the inputs below the comparison to estimate
+how much extra monthly income would recover your time. The defaults of four
+hours, 25 per hour in the chosen currency and six months are examples. No
+exchange rate conversion is performed. Save review creates a dated Markdown
+brief in Share. Check every file before sharing it.
+
+Acquisition shows impressions, product page views and first downloads
+originating from the page. The yield uses matching app and date pairs. Views
+are events and can include the same person more than once. Direct downloads
+can bypass the product page. This is not a unique-customer funnel.
+
+Countries ranks storefronts using daily downloads. Growth is shown only
+with full current and previous coverage. Check prices, translations and
+product differences before assuming the cause of a country-level difference.
+
+Subscriptions uses the latest state snapshot in the window. Subscription
+starts, renewals, conversions and cancellations are events during the whole
+period. Do not divide conversions by trial starts to infer a cohort rate.
+
+These three views use the most recent Portfolio.duckdb export. When opening
+an existing archive, click Exports > Rebuild exports to apply the latest
+parser to the saved files. You can do this offline. Rebuild after old syncs
+finish, then use Quick sync to collect outstanding reports. A blank section
+may reflect missing data or privacy thresholds.
+
+How to use it
+-------------
+Overview shows daily Sales and Trends reports as they arrive. Use the menus
+to change the currency or period. The period ends on the last saved daily
+report date. The selected currency only includes that currency's proceeds.
+Downloads span all currencies. Click an app to see its own figures.
+Daily coverage counts days with a saved report across the portfolio. A missing
+report can mean no activity, a delay or a gap in the archive. The dashboard
+does not fill missing dates with zero.
+
+Estimates use signed units times per-unit developer proceeds, including
+refunds. New downloads count positive units for product types 1, 1E, 1EP,
+1EU, 1F, 1T and F1. Associated purchases match by parent SKU. Unmatched
+products remain in portfolio totals. Final fiscal proceeds are in Finance.csv.
+Archive counts represent distinct saved source keys, not individual orders.
+
+Sync now runs a full sync. The arrow also offers Check analytics, Quick sync and offline
+Rebuild exports. Quick checks sales history, existing analytics and the latest
+13 finance periods. Full also checks older finance, specialist sales types,
+reviews, versions, catalogue, prices and performance data. This can involve
+thousands of requests. Batch progress includes cached or unavailable dates.
+If an isolated report returns an Apple server error, later dates are still
+checked. A long run of server errors or throttling may pause the collection.
+Resume by starting another sync later. Stop & export interrupts your own sync
+and attempts to rebuild the database. Closing the window lets the job finish.
+Stop before closing if you want it to end early.
+
+Read-only mode starts enabled each time you open the app. It prevents new
+analytics requests, regardless of key role. It does not downgrade an Admin
+key. To use a different team key, choose Settings > Change key. Changing the
+key does not revoke it at Apple or delete the old entry from Keychain.
+Sales and Reports keys cannot access financial reports. Some other endpoints
+may be restricted. For a new app or a fresh historical snapshot after a long
+absence, an Admin key and turning off read-only mode may be needed. The
+collector can then request ONGOING and ONE_TIME_SNAPSHOT reports at Apple.
+It never edits listings or releases. Downloaded data remains local.
+
+Fresh connection
+----------------
+In App Store Connect open Users and Access > Integrations > App Store Connect
+API > Team Keys. Enter Issuer ID and Key ID in Settings. Enter vendor numbers
+from Payments and Financial Reports, separated by commas. Select the matching
+.p8 file in the Mac picker. It stays out of the web view. Keep your original
+private key safe. Don't share the key or add it to your code repository.
+
+Check Sync centre > Needs review if there are issues. The latest status CSV and
+Import-errors.csv are available after export. Pending can mean Apple is
+preparing files or no eligible analytics were returned. An expired sales
+report is outside Apple's window. Old status entries describe the last check
+for that source. Missing reports are not guaranteed to be recoverable.
+
+Exports
+-------
+Exports > Open Share folder reveals selected summaries and Start-here.txt
+for ChatGPT. Review these files before uploading them. Rebuild exports uses
+only local files. For trusted local agents use the private Portfolio.duckdb
+in read-only mode. Views include sales, reports, catalog and analytics.
+Raw and Index.sqlite preserve source versions. Back up the whole data folder
+privately. Never commit the archive, credentials or a private key to GitHub.
+Use only one sales frequency per time span and one currency at a time.
+
+Local AI tools
+--------------
+Open Settings and turn on Allow local AI tools to use the optional MCP
+server. Choose Copy Codex command for the Codex CLI or Copy setup for
+clients using mcpServers JSON. Restart the AI client. Try asking which
+apps are still waiting for analytics and which had the most downloads.
+Only summaries are available. They can include sensitive business figures
+that your AI client may send to its provider. Switch off access to block
+future calls. The Share folder still works without MCP. See docs/mcp.md.
+
+Developer notes
+---------------
+Source/desktop.m is the AppKit and WebKit window. The app's Contents/Resources
+folder contains the Python engine, desktop bridge and local web interface.
+The window exchanges newline-delimited JSON with Python through private pipes.
+Source/build.py and mac.h are the alternate Linux cross-build tools. The
+Mac build script uses Apple's SDK directly. Source/icon.py regenerates the
+bundled icon with CairoSVG. Offline tests from this folder after installation:
+
+PYTHONPATH="$PWD/AppHarvest.app/Contents/Resources" "$HOME/Library/Application Support/AppHarvest/env/bin/python" -B -m unittest discover -s Source
