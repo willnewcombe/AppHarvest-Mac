@@ -2,7 +2,8 @@
 <h1 align="center">AppHarvest</h1>
 <p align="center"><strong>App Store Connect analytics for Mac</strong></p>
 <p align="center">
-  <a href="https://github.com/willnewcombe/AppHarvest-Mac/releases"><strong>Download for Mac</strong></a> ·
+  <a href="https://github.com/willnewcombe/AppHarvest-Mac/releases/latest/download/AppHarvest-Mac.zip"><strong>Download for Mac ↓</strong></a> ·
+  <a href="https://github.com/willnewcombe/AppHarvest-Mac/releases/latest">Release notes</a> ·
   <a href="#connect-your-apps">First sync</a> ·
   <a href="docs/mcp.md">Connect an AI assistant</a> ·
   <a href="docs/updates.md">Automatic updates</a>
@@ -16,11 +17,11 @@
 
 ## Get the Mac app
 
-1. Open [Releases](https://github.com/willnewcombe/AppHarvest-Mac/releases) and choose **AppHarvest-Mac.zip** under **Assets**. The automatic source archives are for developers.
+1. Download [AppHarvest-Mac.zip](https://github.com/willnewcombe/AppHarvest-Mac/releases/latest/download/AppHarvest-Mac.zip). You can also find the [release notes and checksum](https://github.com/willnewcombe/AppHarvest-Mac/releases/latest) on GitHub.
 2. Use **macOS 12 or later**, Apple silicon or Intel. If you need Python, install [Python 3.12 for Mac](https://www.python.org/downloads/macos/) or another supported version from 3.10 onwards.
 3. Unzip the download, move **AppHarvest.app** to Applications and open it. Stay online the first time so it can install the reporting software.
 
-The standalone ZIP uses a local signature and has no Apple notarisation. macOS can block it. Keep Gatekeeper enabled and [review Apple's guidance](https://support.apple.com/en-gb/102445). If there is no packaged release yet, or you prefer automatic updates, use the [one-time source installer](docs/updates.md).
+The standalone ZIP uses a local signature and has no Apple notarisation. macOS can block it. Keep Gatekeeper enabled and [review Apple's guidance](https://support.apple.com/en-gb/102445). For automatic updates, use the [one-time source installer](docs/updates.md).
 
 ## Connect your apps
 
@@ -58,7 +59,7 @@ A first request can take a day or two. Some apps have too little eligible data. 
 
 ## Ask an AI assistant
 
-The optional **App Store Connect MCP server** gives Codex and compatible desktop clients six read-only tools for your local reports. In **Settings**, enable **Allow local AI tools**, copy the setup and restart your AI client. Try this question.
+The optional **App Store Connect MCP server** gives Codex and compatible desktop clients six read-only tools for your local reports. In **Settings**, enable **Allow local AI tools**, copy the setup and restart your AI client.
 
 > Which of my apps gained downloads but lost proceeds in GBP? Check the report coverage first, then suggest one experiment for the strongest candidate.
 
